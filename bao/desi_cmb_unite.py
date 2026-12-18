@@ -147,7 +147,8 @@ def main():
     prior.add_parameter("h", dist=(0.60, 0.75))
     prior.add_parameter("obh2", dist=(0.010, 0.030))
     prior.add_parameter("och2", dist=(0.01, 0.25))
-    prior.add_parameter("dz_1000", dist=(-1.5, 1.5))
+    # prior.add_parameter("dz_1000", dist=(-1.5, 1.5))
+    prior.add_parameter("dz_1000", dist=(-2.0, 0.0))
 
     with Pool(6) as pool:
         sampler = Sampler(prior, log_likelihood, n_live=6_000, pool=pool, seed=42, pass_dict=False)
@@ -214,8 +215,8 @@ if __name__ == "__main__":
 
 # *********************************
 # BAO: DESI DR2 + FS Lya
-# SNe1A: DES5Y Dovekie
-# CMB: ACT DR6 + Planck compression (R, π/θ*, ωb) 
+# SNe1A: Unite 2026
+# CMB: SPT + ACT DR6 + Planck compression (R, π/θ*, ωb) 
 # *********************************
 
 
@@ -257,8 +258,19 @@ if __name__ == "__main__":
 
 
 # ----------- Flat wCDM -----------
-
-# w = (prior ~ U[-4/3, -2/3])
+# ΔM = -0.0663 ± 0.0095 mag
+# h = 0.6810 ± 0.0046
+# ωb = 0.022466 ± 0.000092
+# ωc = 0.11827 ± 0.00070
+# w = -1.003 ± 0.018 (prior ~ U[-2, 0])
+# ωm = 0.14138 ± 0.00069
+# Ωm = 0.3049 ± 0.0042
+# z* = 1088.58 ± 0.11
+# zdrag = 1060.04 ± 0.21
+# rdrag = 147.46 ± 0.19
+# χ2 (MAP): 2557.03
+# Log evidence: -1301.0
+# DOF: 2578
 # ---------------------------------
 
 
@@ -277,5 +289,4 @@ if __name__ == "__main__":
 
 # w1 = (prior ~ U[-2, 0])
 # w2 = (prior ~ U[-2.5, 2])
-
 # ---------------------------------

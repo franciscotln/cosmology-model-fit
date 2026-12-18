@@ -28,11 +28,10 @@ distances = np.genfromtxt(
 
 
 def get_data():
-    label = f"UNITE - {zCMB.size} uncalibrated SNe (zHD > 0.0233)"
     data_indices = np.flatnonzero(distances["zHD"] > 0.0233)
     zCMB = distances["zHD"][data_indices]
     zHEL = distances["zHEL"][data_indices]
     mu = distances["MU"][data_indices]
     cov_mat = covariance[data_indices, :][:, data_indices]
-
+    label = f"UNITE - {zCMB.size} uncalibrated SNe (zHD > 0.0233)"
     return (label, zCMB, zHEL, mu, cov_mat)
