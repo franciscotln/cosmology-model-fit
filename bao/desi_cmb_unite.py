@@ -147,8 +147,7 @@ def main():
     prior.add_parameter("h", dist=(0.60, 0.75))
     prior.add_parameter("obh2", dist=(0.010, 0.030))
     prior.add_parameter("och2", dist=(0.01, 0.25))
-    # prior.add_parameter("dz_1000", dist=(-1.5, 1.5))
-    prior.add_parameter("dz_1000", dist=(-2.0, 0.0))
+    prior.add_parameter("dz_1000", dist=(-1.5, 1.5))
 
     with Pool(6) as pool:
         sampler = Sampler(prior, log_likelihood, n_live=6_000, pool=pool, seed=42, pass_dict=False)
@@ -267,7 +266,7 @@ if __name__ == "__main__":
 # Ωm = 0.3049 ± 0.0042
 # z* = 1088.58 ± 0.11
 # zdrag = 1060.04 ± 0.21
-# rdrag = 147.46 ± 0.19
+# rdrag = 147.46 ± 0.19 Mpc
 # χ2 (MAP): 2557.03
 # Log evidence: -1301.0
 # DOF: 2578
@@ -287,6 +286,18 @@ if __name__ == "__main__":
 #
 # w(z) = w1 + w2 * ((1 + z)^2 - 1) / ((1 + z)^2 + 1)
 
-# w1 = (prior ~ U[-2, 0])
-# w2 = (prior ~ U[-2.5, 2])
+# ΔM = -0.048 ± 0.011 mag
+# h = 0.6809 ± 0.0046
+# ωb = 0.022414 ± 0.000094
+# ωc = 0.11971 ± 0.00080
+# w1 = -0.875 ± 0.045 (prior ~ U[-2, 0])
+# w2 = -0.50 +0.18 -0.16 (prior ~ U[-2.5, 2])
+# ωm = 0.14277 ± 0.00078
+# Ωm = 0.3080 ± 0.0044
+# z* = 1088.74 ± 0.12
+# zdrag = 1060.02 ± 0.21
+# rdrag = 147.13 ± 0.21 Mpc
+# χ2 (MAP): 2546.89
+# Log evidence: -1298.3
+# DOF: 2577
 # ---------------------------------
