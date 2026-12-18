@@ -20,25 +20,19 @@ data_file = Path(__file__).parent / "raw-data" / "distances.txt"
 distances = np.genfromtxt(
     data_file,
     comments="#",
-    skip_header=11,          # Skip the preamble and VARNAMES line
-    usecols=range(1, 10),    # Ignore the leading "SN:" field
+    skip_header=11,  # Skip the preamble and VARNAMES line
+    usecols=range(1, 10),  # Ignore the leading "SN:" field
     dtype=distance_dtype,
     encoding=None,
 )
 
-data_indices = np.flatnonzero(distances["zHD"] > 0.0233)
-
-z_values = distances["zHD"][data_indices]
-z_hel_values = distances["zHEL"][data_indices]
-mu_values = distances["MU"][data_indices]
-covariance_matrix = covariance[data_indices, :][:, data_indices]
-
 
 def get_data():
-    return (
-        f"UNITE - {z_values.size} uncalibrated SNe (zHD > 0.0233)",
-        z_values,
-        z_hel_values,
-        mu_values,
-        covariance_matrix,
-    )
+    label = f"UNITE - {zCMB.size} uncalibrated SNe (zHD > 0.0233)"
+    data_indices = np.flatnonzero(distances["zHD"] > 0.0233)
+    zCMB = distances["zHD"][data_indices]
+    zHEL = distances["zHEL"][data_indices]
+    mu = distances["MU"][data_indices]
+    cov_mat = covariance[data_indices, :][:, data_indices]
+
+    return (label, zCMB, zHEL, mu, cov_mat)
