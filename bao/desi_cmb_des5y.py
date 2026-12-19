@@ -274,7 +274,7 @@ if __name__ == "__main__":
 
 
 # ----------- Flat w0waCDM --------
-# w0 + wa > 0 enforced in the likelihood
+# Enforced w0 + wa < 0 in the likelihood
 #
 # H0 = 67.37 ± 0.54 km/s/Mpc
 # Ωm = 0.3145 ± 0.0053
